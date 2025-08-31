@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard de Briefs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">Dashboard de Briefs de Clientes</h1>
+
+    <!-- Lista de briefs -->
+    <div id="briefsContainer" class="space-y-6"></div>
+  </div>
+
+  <script>
+    // Simulación de datos recibidos desde la página del brief
+    const briefs = [
+      {
+        cliente: "Empresa XYZ",
+        informacionGeneral: {
+          nombre: "XYZ Tech",
+          sector: "Tecnología",
+          productos: "Aplicaciones móviles y software empresarial",
+          mercado: "Latinoamérica"
+        },
+        misionVision: {
+          proposito: "Innovar en soluciones digitales",
+          mision: "Desarrollar apps útiles para empresas",
+          vision: "Ser líder en software para pymes"
+        },
+        publicoObjetivo: "Empresas medianas, emprendedores tecnológicos",
+        naming: {
+          estilo: "Corto, evocativo",
+          evitar: "Nombres genéricos",
+          asociaciones: "Innovación, confiabilidad"
+        },
+        logo: {
+          adjetivos: "Moderno, minimalista",
+          colores: "Azul, blanco",
+          estilos: "Tipográfico con isotipo",
+          uso: "Web y app"
+        },
+        competencia: {
+          marcas: "Competidor A, Competidor B",
+          imagenes: ["https://via.placeholder.com/150", "https://via.placeholder.com/150"]
+        },
+        entregables: {
+          detalles: "Opciones de naming y logo",
+          plazo: "30 días",
+          presupuesto: "$1500"
+        }
+      },
+      // Puedes agregar más briefs aquí
+    ];
+
+    const container = document.getElementById('briefsContainer');
+
+    briefs.forEach((brief, index) => {
+      const briefDiv = document.createElement('div');
+      briefDiv.className = "bg-white p-6 rounded-xl shadow";
+
+      briefDiv.innerHTML = `
+        <h2 class="text-2xl font-semibold mb-4">Cliente: ${brief.cliente}</h2>
+        
+        <h3 class="font-bold">Información General:</h3>
+        <p>Nombre: ${brief.informacionGeneral.nombre}</p>
+        <p>Sector: ${brief.informacionGeneral.sector}</p>
+        <p>Productos: ${brief.informacionGeneral.productos}</p>
+        <p>Mercado: ${brief.informacionGeneral.mercado}</p>
+
+        <h3 class="font-bold mt-4">Misión y Visión:</h3>
+        <p>Propósito: ${brief.misionVision.proposito}</p>
+        <p>Misión: ${brief.misionVision.mision}</p>
+        <p>Visión: ${brief.misionVision.vision}</p>
+
+        <h3 class="font-bold mt-4">Público Objetivo:</h3>
+        <p>${brief.publicoObjetivo}</p>
+
+        <h3 class="font-bold mt-4">Naming:</h3>
+        <p>Estilo: ${brief.naming.estilo}</p>
+        <p>Evitar: ${brief.naming.evitar}</p>
+        <p>Asociaciones: ${brief.naming.asociaciones}</p>
+
+        <h3 class="font-bold mt-4">Logo / Identidad Visual:</h3>
+        <p>Adjetivos: ${brief.logo.adjetivos}</p>
+        <p>Colores: ${brief.logo.colores}</p>
+        <p>Estilos: ${brief.logo.estilos}</p>
+        <p>Uso: ${brief.logo.uso}</p>
+
+        <h3 class="font-bold mt-4">Competencia e Inspiración:</h3>
+        <p>Marcas: ${brief.competencia.marcas}</p>
+        <div class="flex space-x-4 mt-2">
+          ${brief.competencia.imagenes.map(img => `<img src="${img}" class="w-24 h-24 object-cover rounded">`).join('')}
+        </div>
+
+        <h3 class="font-bold mt-4">Entregables y Plazos:</h3>
+        <p>Detalles: ${brief.entregables.detalles}</p>
+        <p>Plazo: ${brief.entregables.plazo}</p>
+        <p>Presupuesto: ${brief.entregables.presupuesto}</p>
+      `;
+
+      container.appendChild(briefDiv);
+    });
+  </script>
+</body>
+</html>
